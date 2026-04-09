@@ -1,0 +1,128 @@
+{
+  "openapi": "3.0.0",
+  "info": {
+    "title": "E-Commerce Admin & Inventory API",
+    "description": "Mock API for managing product catalogs and viewing business analytics.",
+    "version": "1.1.0"
+  },
+  "servers": [
+    {
+      "url": "https://your-project-name.free.beeceptor.com",
+      "description": "Main Mock Server"
+    }
+  ],
+  "paths": {
+    "/products": {
+      "get": {
+        "summary": "Get all products",
+        "responses": {
+          "200": {
+            "description": "A list of products with real image URLs",
+            "content": {
+              "application/json": {
+                "example": [
+                  {
+                    "id": 1,
+                    "name": "Wireless Noise-Cancelling Headphones",
+                    "category": "Electronics",
+                    "price": 299.99,
+                    "image": "https://images.unsplash.com/photo-1505740420928-5e560c06d30e?w=500&q=80",
+                    "stock": 45
+                  },
+                  {
+                    "id": 2,
+                    "name": "Minimalist Leather Watch",
+                    "category": "Accessories",
+                    "price": 125.00,
+                    "image": "https://images.unsplash.com/photo-1523275335684-37898b6baf30?w=500&q=80",
+                    "stock": 12
+                  },
+                  {
+                    "id": 3,
+                    "name": "Ergonomic Office Chair",
+                    "category": "Furniture",
+                    "price": 349.50,
+                    "image": "https://images.unsplash.com/photo-1505843490701-5be5d2b01201?w=500&q=80",
+                    "stock": 8
+                  },
+                  {
+                    "id": 4,
+                    "name": "Smart Fitness Tracker",
+                    "category": "Electronics",
+                    "price": 79.99,
+                    "image": "https://images.unsplash.com/photo-1575311373937-040b8e1fd5b6?w=500&q=80",
+                    "stock": 110
+                  }
+                ]
+              }
+            }
+          }
+        }
+      }
+    },
+    "/products/{id}": {
+      "get": {
+        "summary": "Get product details",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": { "type": "integer" }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Full details for a single product",
+            "content": {
+              "application/json": {
+                "example": {
+                  "id": 1,
+                  "name": "Wireless Noise-Cancelling Headphones",
+                  "description": "High-fidelity audio with active noise cancellation and 30-hour battery life.",
+                  "category": "Electronics",
+                  "price": 299.99,
+                  "image": "https://images.unsplash.com/photo-1505740420928-5e560c06d30e?w=800&q=80",
+                  "stock": 45,
+                  "specs": {
+                    "weight": "250g",
+                    "bluetooth": "5.0",
+                    "warranty": "2 years"
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/analytics": {
+      "get": {
+        "summary": "Dashboard analytics",
+        "responses": {
+          "200": {
+            "description": "Average prices by month and category distribution",
+            "content": {
+              "application/json": {
+                "example": {
+                  "monthlyAveragePrice": [
+                    { "month": "January", "average": 142.50 },
+                    { "month": "February", "average": 155.20 },
+                    { "month": "March", "average": 148.80 },
+                    { "month": "April", "average": 162.10 }
+                  ],
+                  "categoryDistribution": [
+                    { "category": "Electronics", "productCount": 54 },
+                    { "category": "Furniture", "productCount": 21 },
+                    { "category": "Accessories", "productCount": 89 },
+                    { "category": "Kitchenware", "productCount": 32 }
+                  ]
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+}
